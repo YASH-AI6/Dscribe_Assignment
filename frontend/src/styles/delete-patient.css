@@ -1,0 +1,9 @@
+.modal-delete {
+  max-width: 440px;
+}
+
+.delete-body {
+  margin: 0 0 24px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
