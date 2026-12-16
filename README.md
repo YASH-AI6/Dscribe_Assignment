@@ -4,8 +4,11 @@ A full-stack Patient Admission Management web application built for hospital sta
 
 ## Live Link
 
-- **Frontend:** `TBD — add deployed URL after hosting`
-- **Backend API & Swagger Docs:** `TBD — add deployed URL/docs after hosting`
+- **App:** https://dscribe-assignment-skp6.onrender.com/
+- **API docs (Swagger):** https://dscribe-assignment-skp6.onrender.com/docs
+- **Health check:** https://dscribe-assignment-skp6.onrender.com/api/health
+
+> Hosted on Render's free plan, so the first load after inactivity may take about a minute.
 
 ## Tech Stack
 
@@ -15,7 +18,7 @@ A full-stack Patient Admission Management web application built for hospital sta
 | Backend | Python 3.11, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic |
 | Database | PostgreSQL 16 (`pg_trgm` trigram GIN index + B-tree indexes) |
 | Testing | `pytest` against a real PostgreSQL test database (`_test`) |
-| Local DB Setup | Docker Compose (with named volume for persistence) |
+| Deployment | Single multi-stage Docker web service + PostgreSQL on Render |
 
 ## Features
 
@@ -44,6 +47,8 @@ A full-stack Patient Admission Management web application built for hospital sta
 ## Project Structure
 
 ```text
+├── Dockerfile                       # Multi-stage build (React -> FastAPI static + API)
+├── .dockerignore                    # Excludes local env, notes, and dev caches
 ├── docker-compose.yml               # Local PostgreSQL 16 + test DB init
 ├── docker/init-test-db.sql          # Creates patients_test database
 ├── .env.example                     # Backend & PostgreSQL env template
