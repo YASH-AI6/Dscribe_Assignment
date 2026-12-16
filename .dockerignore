@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+frontend/.env
+frontend/.env.*
+frontend/node_modules
+frontend/dist
+backend/.venv
+backend/.pytest_cache
+**/__pycache__
+**/*.pyc
+PROJECT_NOTES.md
+PRD.md
+design
+docs
+README.md

@@ -1,5 +1,8 @@
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import CORS_ORIGINS
 from app.core.errors import register_exception_handlers
@@ -22,3 +25,7 @@ register_exception_handlers(app)
 app.include_router(health_router)
 app.include_router(options_router)
 app.include_router(patients_router)
+
+STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
+if STATIC_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
